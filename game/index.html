@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbleYard — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 TUMBLE<span>YARD</span></div>
+    <div class="subtitle">a physics sandbox — build it, break it, build it better</div>
+    <div class="hud">
+      <div class="hud-item">Score <b id="score">0</b></div>
+      <div class="hud-item">Parts <b id="parts">0</b></div>
+      <div class="hud-item">Scene <b id="scene-name">Free Play Yard</b></div>
+      <button id="help-btn" title="How to play">?</button>
+      <button id="mute-btn" title="Mute (M)">🔊</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="800" aria-label="TumbleYard physics sandbox: drag parts, spawn shapes, and finish challenges"></canvas>
+
+    <aside id="toolbar" aria-label="Build toolbar">
+      <div class="panel-title">TOOLS</div>
+      <div id="tools"></div>
+      <div class="panel-title">MATERIAL</div>
+      <div id="materials"></div>
+      <div class="panel-title">SIZE</div>
+      <div id="sizes">
+        <button data-size="0" title="Small (scroll to change)">S</button>
+        <button data-size="1" class="active" title="Medium (scroll to change)">M</button>
+        <button data-size="2" title="Large (scroll to change)">L</button>
+      </div>
+      <div class="tool-hint" id="tool-hint">Drag parts, fling them</div>
+    </aside>
+
+    <aside id="challenge-panel" aria-label="Challenge">
+      <div class="panel-title">🏆 CHALLENGE</div>
+      <div id="challenge-title">Free play</div>
+      <div id="challenge-desc">No challenge in this scene — pick one below.</div>
+      <div id="challenge-progress">—</div>
+      <div id="challenge-done" hidden>✅ Complete! +100</div>
+    </aside>
+
+    <div id="toast" hidden></div>
+
+    <footer id="bottombar">
+      <div class="scenes" id="scenes" aria-label="Scenes"></div>
+      <div class="controls">
+        <label>Gravity <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"><span id="gravity-val">1.0×</span></label>
+        <label>Wind <input id="wind" type="range" min="-300" max="300" step="20" value="0"><span id="wind-val">0</span></label>
+        <button id="roll-btn" hidden>🎱 Roll the ball</button>
+        <button id="pause-btn">⏸ Pause</button>
+        <button id="clear-btn">🧹 Clear</button>
+        <button id="reset-btn">↺ Reset scene</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div class="help-card">
+    <h2>How to play TumbleYard</h2>
+    <p><b>Grab</b> any part with the mouse and drag it — fling it to throw it. Pick a <b>Ball, Box, Plank or Balloon</b>, then drag on the yard to aim and release to throw it. <b>Bomb</b> blasts parts apart. <b>Erase</b> removes parts.</p>
+    <p><b>Materials matter:</b> Steel is heavy, Rubber bounces, Ice slides, Wood is the all-rounder, Balloons float up.</p>
+    <p><b>Challenges:</b> each scene has a goal — topple the tower, run the dominoes, or bridge the gap and roll the ball across. Finishing one scores +100.</p>
+    <p><b>Keys:</b> 1–7 tools · Space pause · G gravity · C clear · R reset scene · M mute · scroll wheel changes size.</p>
+    <p><b>Sliders:</b> turn gravity down for moon physics, up for heavy drops — or flip the wind and watch balloons drift.</p>
+    <button id="help-close">Got it — back to the yard</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
